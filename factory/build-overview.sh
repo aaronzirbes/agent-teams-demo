@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Reads teams/*.yaml and agents/*.md, generates embedded JSON data,
-# and injects it into docs/visual-overview.html.
+# and injects it into docs/index.html.
 #
 # The HTML file has marker comments:
 #   <!-- BEGIN:AGENT_DATA --> ... <!-- END:AGENT_DATA -->
@@ -14,7 +14,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 AGENTS_DIR="$REPO_ROOT/agents"
 TEAMS_DIR="$REPO_ROOT/teams"
-HTML_FILE="$REPO_ROOT/docs/visual-overview.html"
+HTML_FILE="$REPO_ROOT/docs/index.html"
 
 if [[ ! -f "$HTML_FILE" ]]; then
   echo "Error: $HTML_FILE not found" >&2

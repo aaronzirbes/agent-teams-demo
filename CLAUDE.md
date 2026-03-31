@@ -7,7 +7,7 @@ Configuration-driven factory for Claude Code agent teams.
 - `agents/` — Reusable agent definitions (Claude Code subagent `.md` files)
 - `teams/` — Declarative team configuration templates (YAML)
 - `factory/` — Tooling: validation, launching, HTML generation
-- `docs/visual-overview.html` — Generated interactive overview (do not hand-edit team/agent sections)
+- `docs/index.html` — Generated interactive overview (do not hand-edit team/agent sections)
 
 ## Build
 

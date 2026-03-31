@@ -1,4 +1,4 @@
-// render.js — Data-driven rendering for visual-overview.html
+// render.js — Data-driven rendering for index.html
 // Agent cards and team panels are rendered from window.__AGENT_DATA__ and window.__TEAM_DATA__
 // which are injected by factory/build-overview.sh from the YAML configs and agent definitions.
 //

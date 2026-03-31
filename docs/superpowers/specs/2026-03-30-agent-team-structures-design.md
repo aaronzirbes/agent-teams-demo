@@ -362,7 +362,7 @@ The factory should surface cost guidance in its output so the lead agent can mak
 
 ## Visual Overview
 
-An interactive HTML visualization (`docs/visual-overview.html`) will be created to show:
+An interactive HTML visualization (`docs/index.html`) will be created to show:
 - The overall architecture (agents → teams → factory flow)
 - Each team template's agent composition and coordination pattern
 - The reusable agent library and how agents map to team roles
