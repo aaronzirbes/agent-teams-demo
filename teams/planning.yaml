@@ -1,0 +1,57 @@
+name: planning
+description: "Plan complex initiatives with customer value, technical design, ambitious thinking, and reality checks"
+pattern: orchestrator-worker
+
+sizing:
+  default: 5
+  max: 6
+
+agents:
+  - role: product-owner
+    agent: product-owner
+    model: opus
+    mode: default
+    worktree: false
+
+  - role: architect
+    agent: architect
+    model: opus
+    mode: plan
+    worktree: false
+
+  - role: moon-shot
+    agent: moon-shot
+    model: opus
+    mode: default
+    worktree: false
+
+  - role: pragmatist
+    agent: pragmatist
+    model: sonnet
+    mode: default
+    worktree: false
+
+  - role: researcher
+    agent: researcher
+    model: sonnet
+    mode: default
+    worktree: false
+
+coordination:
+  plan_approval: true
+  file_ownership: false
+  idle_reassign: false
+  review_gate: false
+  phases:
+    - name: discovery
+      agents: [researcher, product-owner]
+      parallel: true
+    - name: ideation
+      agents: [moon-shot, architect]
+      parallel: true
+    - name: convergence
+      agents: [pragmatist, product-owner]
+      gate: plan_approval
+    - name: plan
+      agents: [architect]
+      gate: plan_approval

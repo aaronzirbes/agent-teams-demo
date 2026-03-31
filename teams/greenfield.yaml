@@ -1,0 +1,48 @@
+name: greenfield
+description: "Full-stack greenfield application development"
+pattern: orchestrator-worker
+
+sizing:
+  default: 4
+  max: 6
+
+agents:
+  - role: architect
+    agent: architect
+    model: opus
+    mode: plan
+    worktree: false
+
+  - role: backend-dev
+    agent: implementer
+    model: opus
+    mode: acceptEdits
+    worktree: true
+
+  - role: frontend-dev
+    agent: implementer
+    model: opus
+    mode: acceptEdits
+    worktree: true
+
+  - role: reviewer
+    agent: reviewer
+    model: sonnet
+    mode: plan
+    worktree: false
+
+coordination:
+  plan_approval: true
+  file_ownership: true
+  idle_reassign: true
+  review_gate: true
+  phases:
+    - name: design
+      agents: [architect]
+      gate: plan_approval
+    - name: implement
+      agents: [backend-dev, frontend-dev]
+      parallel: true
+    - name: review
+      agents: [reviewer]
+      gate: review_gate

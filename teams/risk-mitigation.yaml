@@ -1,0 +1,44 @@
+name: risk-mitigation
+description: "Assess and mitigate risks across security, operations, quality, and observability"
+pattern: parallelization
+
+sizing:
+  default: 4
+  max: 5
+
+agents:
+  - role: security-engineer
+    agent: security-engineer
+    model: opus
+    mode: default
+    worktree: false
+
+  - role: observability
+    agent: observability
+    model: opus
+    mode: default
+    worktree: false
+
+  - role: reviewer
+    agent: reviewer
+    model: sonnet
+    mode: default
+    worktree: false
+
+  - role: pragmatist
+    agent: pragmatist
+    model: sonnet
+    mode: default
+    worktree: false
+
+coordination:
+  plan_approval: false
+  file_ownership: false
+  idle_reassign: true
+  review_gate: false
+  phases:
+    - name: assess
+      agents: [security-engineer, observability, reviewer, pragmatist]
+      parallel: true
+    - name: synthesize
+      agents: []

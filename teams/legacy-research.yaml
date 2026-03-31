@@ -1,0 +1,45 @@
+name: legacy-research
+description: "Map, understand, and document multiple large legacy codebases in parallel"
+pattern: parallelization
+
+sizing:
+  default: 4
+  max: 6
+
+agents:
+  - role: researcher-1
+    agent: researcher
+    model: sonnet
+    mode: default
+    worktree: false
+
+  - role: researcher-2
+    agent: researcher
+    model: sonnet
+    mode: default
+    worktree: false
+
+  - role: researcher-3
+    agent: researcher
+    model: sonnet
+    mode: default
+    worktree: false
+
+  - role: architect
+    agent: architect
+    model: opus
+    mode: plan
+    worktree: false
+
+coordination:
+  plan_approval: true
+  file_ownership: false
+  idle_reassign: true
+  review_gate: false
+  phases:
+    - name: explore
+      agents: [researcher-1, researcher-2, researcher-3]
+      parallel: true
+    - name: synthesize
+      agents: [architect]
+      gate: plan_approval

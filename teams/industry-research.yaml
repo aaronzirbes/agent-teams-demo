@@ -1,0 +1,44 @@
+name: industry-research
+description: "Research best practices, evaluate technologies, compare approaches"
+pattern: parallelization
+
+sizing:
+  default: 4
+  max: 5
+
+agents:
+  - role: researcher-1
+    agent: web-researcher
+    model: sonnet
+    mode: default
+    worktree: false
+
+  - role: researcher-2
+    agent: web-researcher
+    model: sonnet
+    mode: default
+    worktree: false
+
+  - role: researcher-3
+    agent: web-researcher
+    model: sonnet
+    mode: default
+    worktree: false
+
+  - role: synthesizer
+    agent: tech-writer
+    model: opus
+    mode: default
+    worktree: false
+
+coordination:
+  plan_approval: false
+  file_ownership: false
+  idle_reassign: true
+  review_gate: false
+  phases:
+    - name: research
+      agents: [researcher-1, researcher-2, researcher-3]
+      parallel: true
+    - name: synthesize
+      agents: [synthesizer]

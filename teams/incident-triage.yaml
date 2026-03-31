@@ -1,0 +1,50 @@
+name: incident-triage
+description: "Investigate and resolve production incidents with parallel hypothesis testing"
+pattern: orchestrator-worker
+
+sizing:
+  default: 4
+  max: 5
+
+agents:
+  - role: observability
+    agent: observability
+    model: opus
+    mode: default
+    worktree: false
+
+  - role: researcher
+    agent: researcher
+    model: sonnet
+    mode: default
+    worktree: false
+
+  - role: security-engineer
+    agent: security-engineer
+    model: opus
+    mode: default
+    worktree: false
+
+  - role: implementer
+    agent: implementer
+    model: opus
+    mode: acceptEdits
+    worktree: true
+
+coordination:
+  plan_approval: false
+  file_ownership: true
+  idle_reassign: true
+  review_gate: false
+  phases:
+    - name: triage
+      agents: [observability, researcher, security-engineer]
+      parallel: true
+    - name: diagnose
+      agents: []
+      gate: plan_approval
+    - name: fix
+      agents: [implementer]
+    - name: postmortem
+      agents: [observability, security-engineer]
+      parallel: true
